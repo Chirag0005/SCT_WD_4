@@ -1,0 +1,123 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 450px;
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.task-input {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.task-input input[type="text"], .task-input input[type="datetime-local"], .task-input select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  flex: 1;
+}
+
+.task-input button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #36d1dc;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.task-input button:hover {
+  background: #5b86e5;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-list li {
+  background: #fff;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.task-list li.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+  background: #d4edda;
+}
+
+.task-actions button {
+  margin-left: 5px;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.task-actions button.edit {
+  background: #feca57;
+}
+
+.task-actions button.complete {
+  background: #1dd1a1;
+}
+
+.task-actions button.delete {
+  background: #ff6b6b;
+}
+
+.task-actions button:hover {
+  opacity: 0.8;
+}
+
+li[data-priority="important"] {
+  border-left: 6px solid #ff9f43;
+}
+
+li[data-priority="urgent"] {
+  border-left: 6px solid #ee5253;
+}
+
+li.overdue {
+  animation: blinkRed 1s infinite;
+}
+
+@keyframes blinkRed {
+  0%, 50%, 100% { background: #ffe6e6; }
+  25%, 75% { background: #ffcccc; }
+}
